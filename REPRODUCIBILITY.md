@@ -4,14 +4,14 @@
 
 The `HAC_CONFIG` block in each training script defines its settings. The [shared command file](scripts/experiment_defaults.sh) defines defaults for all six profiles.
 
-| Profile | Labeled / train | Steps | Warm-up | KL and G2PC ramps | Pseudo-label weight | Validation |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| `la_5` | 4 / 80 | 15,000 | 2,000 | 500 | 1.0 | Test, every epoch |
-| `la_10` | 8 / 80 | 15,000 | 2,000 | 500 | 1.0 | Test, every epoch |
-| `pancreas_10` | 6 / 62 | 15,000 | 2,000 | 2,000 | 0.5 | Test, every 30 epochs |
-| `pancreas_20` | 12 / 62 | 15,000 | 2,000 | 2,000 | 0.5 | Test, every 30 epochs |
-| `brats_10` | 25 / 250 | 30,000 | 4,000 | 4,000 | 0.1 with linear ramp | Val, every epoch |
-| `brats_20` | 50 / 250 | 30,000 | 4,000 | 4,000 | 0.1 with linear ramp | Val, every epoch |
+| Profile | Labeled / train | Steps | Warm-up | KL and G2PC ramps | Pseudo-label weight |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `la_5` | 4 / 80 | 15,000 | 2,000 | 500 | 1.0 |
+| `la_10` | 8 / 80 | 15,000 | 2,000 | 500 | 1.0 |
+| `pancreas_10` | 6 / 62 | 15,000 | 2,000 | 2,000 | 0.5 |
+| `pancreas_20` | 12 / 62 | 15,000 | 2,000 | 2,000 | 0.5 |
+| `brats_10` | 25 / 250 | 30,000 | 4,000 | 4,000 | 0.1 with linear ramp |
+| `brats_20` | 50 / 250 | 30,000 | 4,000 | 4,000 | 0.1 with linear ramp |
 
 All profiles use a single-channel, binary V-Net. SGD uses a learning rate of 0.01, momentum of 0.9, and weight decay of 0.0001. The seed is 2025, each batch includes two labeled and two unlabeled samples, and the RDC window spans 100 steps. The EMA teacher follows the detail-preserving student (DPS).
 

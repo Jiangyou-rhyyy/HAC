@@ -1,8 +1,7 @@
-<h1 align="center">HAC</h1>
-
-<p align="center">
-  <strong>Human-Inspired Asymmetric Collaboration for<br>Dual-Student Semi-Supervised Medical Image Segmentation</strong>
-</p>
+<h1 align="center">
+  Human-Inspired Asymmetric Collaboration for<br>
+  Dual-Student Semi-Supervised Medical Image Segmentation
+</h1>
 
 <p align="center">AAAI 2027</p>
 
