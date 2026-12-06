@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+runs/
+data/
+data_lists*/
+predictions/
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.nii
+*.nii.gz
+*.npz
+*.log
+.env
