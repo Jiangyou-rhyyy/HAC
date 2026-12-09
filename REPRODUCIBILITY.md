@@ -21,7 +21,7 @@ Weak and strong views share a crop. Pancreas and BraTS apply image-only scaling 
 
 ## Checkpoint evaluation
 
-The [checkpoint manifest](checkpoints/manifest.csv) gives filenames, byte sizes, and SHA-256 checksums. Pancreas 10% accepts compatible checkpoints supplied by the evaluator. The LA checkpoint results correspond to the supplied weights. Retraining LA with the released symmetric KL objective may yield different results.
+The [checkpoint manifest](checkpoints/manifest.csv) gives filenames, byte sizes, and SHA-256 checksums. Pancreas 10% accepts compatible checkpoints supplied by the evaluator.
 
 Re-fusing the supplied probability caches reproduced all four metrics per case for the five runs below. Values are based on the supplied split lists. Pancreas has 18 available test cases, and Table 1 describes 20. Table 1 also reports 91.41% Dice for LA 10% and 4.86 HD95 for Pancreas 20%.
 

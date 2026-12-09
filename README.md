@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2610.18133"><img alt="arXiv paper" src="https://img.shields.io/badge/arXiv-Paper-B31B1B?style=flat-square&amp;logo=arxiv&amp;logoColor=white"></a>&nbsp;
-  <a href="checkpoints/manifest.csv"><img alt="Checkpoint manifest" src="https://img.shields.io/badge/Weights-Manifest-276B72?style=flat-square&amp;logo=pytorch&amp;logoColor=white"></a>&nbsp;
+  <a href="https://github.com/Jiangyou-rhyyy/HAC/releases/tag/checkpoints-v1"><img alt="Download pretrained checkpoints" src="https://img.shields.io/badge/Weights-Download-276B72?style=flat-square&amp;logo=pytorch&amp;logoColor=white"></a>&nbsp;
   <a href="https://github.com/Jiangyou-rhyyy/HAC/archive/refs/heads/main.zip"><img alt="Download code ZIP" src="https://img.shields.io/badge/Download-Code%20ZIP-3D5385?style=flat-square&amp;logo=github&amp;logoColor=white"></a>
 </p>
 
@@ -138,7 +138,7 @@ Use `--ckpt PATH` for single-model evaluation, `--save-dir PATH` to save predict
 
 ## Checkpoints
 
-The [checkpoint manifest](checkpoints/manifest.csv) lists the filenames, sizes, and SHA-256 checksums for the five archived runs. Place compatible checkpoints in the listed directories or pass the files written to `runs/<profile>/` by training. Pancreas 10% uses checkpoints supplied by the evaluator.
+Download the ZIP for your profile from [HAC Pretrained Checkpoints](https://github.com/Jiangyou-rhyyy/HAC/releases/tag/checkpoints-v1) and extract it at the repository root. Each archive contains both student checkpoints and the EMA teacher. See the [checkpoint manifest](checkpoints/manifest.csv) for file sizes and SHA-256 checksums. For Pancreas 10%, supply compatible checkpoints.
 
 ## Citation and acknowledgements
 
