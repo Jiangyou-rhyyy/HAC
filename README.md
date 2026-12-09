@@ -29,7 +29,9 @@
   <a href="https://arxiv.org/pdf/2610.18133v1#page=3">View in paper</a>
 </p>
 
-## Method
+<a name="method"></a>
+
+## 🧩 Method
 
 HAC pairs a **detail-preserving student (DPS)** trained on weakly augmented volumes with an **appearance-invariant student (AIS)** trained on stronger views. An EMA teacher supervises both students.
 
@@ -39,7 +41,9 @@ HAC pairs a **detail-preserving student (DPS)** trained on weakly augmented volu
 | [Gramian Geometry Preservation Constraint](methods/g2pc.py) | Preserves the distinct feature relationships of the students and teacher. |
 | [Structure–detail fusion](methods/fusion.py) | Combines the AIS structure with the DPS detail residual at inference. |
 
-### Training strategy
+<a name="training-strategy"></a>
+
+### 🎬 Training strategy
 
 As shown in the animation below, warm-up establishes the reference geometry for the two students and the EMA teacher. During fine-tuning, RDC adjusts strong augmentation while G2PC preserves that geometry.
 
@@ -49,7 +53,9 @@ As shown in the animation below, warm-up establishes the reference geometry for 
   </a>
 </p>
 
-## Results
+<a name="results"></a>
+
+## 📊 Results
 
 HAC results from Table 1. Dice and Jaccard are reported as percentages. Evaluation coverage and checkpoint results are documented in the [reproduction notes](REPRODUCIBILITY.md).
 
@@ -62,7 +68,9 @@ HAC results from Table 1. Dice and Jaccard are reported as percentages. Evaluati
 | BraTS-2019 | 10% | **86.20** | 77.08 | 7.96 |
 | BraTS-2019 | 20% | **87.10** | 78.26 | 7.05 |
 
-## Installation
+<a name="installation"></a>
+
+## ⚙️ Installation
 
 Use Python 3.10 or newer. Install PyTorch for your hardware, then install the dependencies and run the unit tests.
 
@@ -73,7 +81,9 @@ python -m unittest discover -s tests -v
 
 The profiles default to CUDA device 0. Use `--gpu 1` to select a different device or `--gpu -1` for a CPU check.
 
-## Data preparation
+<a name="data-preparation"></a>
+
+## 🗂️ Data preparation
 
 Use the original case lists in their original order. Pass the dataset root with `--data-root`. The H5 options `--data-dir` and `--list-dir` accept absolute paths or paths relative to that root.
 
@@ -86,7 +96,7 @@ Use the original case lists in their original order. Pass the dataset root with 
 H5 volumes contain `image` and `label` arrays. BraTS-2019 uses FLAIR and binary whole-tumor labels. Use `--data-dir data/data` if the BraTS H5 files are nested one directory deeper.
 
 <details>
-<summary>Prepare Pancreas H5 volumes</summary>
+<summary>🧪 Prepare Pancreas H5 volumes</summary>
 
 Use the original `Pancreas-CT` DICOM and `Pancreas-CT-Label` folders with the matching case lists.
 
@@ -97,7 +107,9 @@ python datasets/prepare_pancreas.py --root_path "$PANCREAS_ROOT" \
 
 </details>
 
-## Training
+<a name="training"></a>
+
+## 🧠 Training
 
 Set `LA_ROOT`, `PANCREAS_ROOT`, and `BRATS_ROOT` to your local dataset roots.
 
@@ -116,7 +128,9 @@ The `HAC_CONFIG` block in each training script overrides the [shared defaults](s
 
 The trainer writes `best_student1.pth`, `best_student2.pth`, and `best_teacher.pth` to `runs/<profile>/`. Set `--output-dir` to choose another location.
 
-## Evaluation
+<a name="evaluation"></a>
+
+## 📏 Evaluation
 
 Supply the DPS checkpoint first and the AIS checkpoint second for fused evaluation.
 
@@ -136,10 +150,14 @@ bash scripts/test.sh --cfg la_5 --data-root "$LA_ROOT" \
 
 Use `--ckpt PATH` for single-model evaluation, `--save-dir PATH` to save predictions and per-case metrics, and `--max-cases 1` for a quick check. `python test.py` accepts the same arguments. Distances are reported in voxels.
 
-## Checkpoints
+<a name="checkpoints"></a>
+
+## 💾 Checkpoints
 
 Download the ZIP for your profile from [HAC Pretrained Checkpoints](https://github.com/Jiangyou-rhyyy/HAC/releases/tag/checkpoints-v1) and extract it at the repository root. Each archive contains both student checkpoints and the EMA teacher. See the [checkpoint manifest](checkpoints/manifest.csv) for file sizes and SHA-256 checksums. For Pancreas 10%, supply compatible checkpoints.
 
-## Citation and acknowledgements
+<a name="citation-and-acknowledgements"></a>
+
+## 📚 Citation and acknowledgements
 
 Author names, affiliations, and BibTeX will be added when the public citation record is available. HAC uses the V-Net backbone and evaluates established LA, NIH Pancreas, and BraTS-2019 benchmarks.
