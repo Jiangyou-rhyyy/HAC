@@ -14,7 +14,7 @@
 <p align="center">
   <a href="#method">Method</a> ·
   <a href="#results">Results</a> ·
-  <a href="#demo">Demo</a> ·
+  <a href="#training-strategy">Demo</a> ·
   <a href="#training">Training</a> ·
   <a href="#evaluation">Evaluation</a> ·
   <a href="#checkpoints">Checkpoints</a>
@@ -39,6 +39,16 @@ HAC pairs a **detail-preserving student (DPS)** trained on weakly augmented volu
 | [Gramian Geometry Preservation Constraint](methods/g2pc.py) | Preserves the distinct feature relationships of the students and teacher. |
 | [Structure–detail fusion](methods/fusion.py) | Combines the AIS structure with the DPS detail residual at inference. |
 
+### Training strategy
+
+As shown in the animation below, warm-up establishes the reference geometry for the two students and the EMA teacher. During fine-tuning, RDC adjusts strong augmentation while G2PC preserves that geometry.
+
+<p align="center">
+  <a href="assets/training-strategy.mp4">
+    <img src="assets/training-strategy.gif" width="800" alt="HAC training animation showing warm-up and fine-tuning">
+  </a>
+</p>
+
 ## Results
 
 HAC results from Table 1. Dice and Jaccard are reported as percentages. Evaluation coverage and checkpoint results are documented in the [reproduction notes](REPRODUCIBILITY.md).
@@ -51,16 +61,6 @@ HAC results from Table 1. Dice and Jaccard are reported as percentages. Evaluati
 | Pancreas | 20% | **84.23** | 72.95 | 4.86 |
 | BraTS-2019 | 10% | **86.20** | 77.08 | 7.96 |
 | BraTS-2019 | 20% | **87.10** | 78.26 | 7.05 |
-
-## Demo
-
-<p align="center">
-  <a href="assets/training-strategy.mp4">
-    <img src="assets/training-strategy-cover.png" width="640" alt="Open the HAC warm-up and fine-tuning demonstration">
-  </a>
-</p>
-
-<p align="center"><a href="assets/training-strategy.mp4">Watch the training strategy · 27 seconds</a></p>
 
 ## Installation
 
