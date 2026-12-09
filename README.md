@@ -5,7 +5,11 @@
 
 <p align="center">AAAI 2027</p>
 
-<p align="center"><a href="https://arxiv.org/abs/2610.18133"><em>arXiv</em></a> · <a href="checkpoints/manifest.csv">Checkpoint manifest</a> · <a href="https://github.com/Jiangyou-rhyyy/HAC/archive/refs/heads/main.zip">Download code</a></p>
+<p align="center">
+  <a href="https://arxiv.org/abs/2610.18133"><img alt="arXiv paper" src="https://img.shields.io/badge/arXiv-Paper-B31B1B?style=flat-square&amp;logo=arxiv&amp;logoColor=white"></a>&nbsp;
+  <a href="checkpoints/manifest.csv"><img alt="Checkpoint manifest" src="https://img.shields.io/badge/Weights-Manifest-276B72?style=flat-square&amp;logo=pytorch&amp;logoColor=white"></a>&nbsp;
+  <a href="https://github.com/Jiangyou-rhyyy/HAC/archive/refs/heads/main.zip"><img alt="Download code ZIP" src="https://img.shields.io/badge/Download-Code%20ZIP-3D5385?style=flat-square&amp;logo=github&amp;logoColor=white"></a>
+</p>
 
 <p align="center">
   <a href="#method">Method</a> ·
