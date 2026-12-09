@@ -5,6 +5,8 @@
 
 <p align="center">AAAI 2027</p>
 
+<p align="center"><a href="https://arxiv.org/abs/2610.18133"><em>arXiv</em></a> · <a href="checkpoints/manifest.csv">Checkpoint manifest</a> · <a href="https://github.com/Jiangyou-rhyyy/HAC/archive/refs/heads/main.zip">Download code</a></p>
+
 <p align="center">
   <a href="#method">Method</a> ·
   <a href="#results">Results</a> ·
@@ -16,6 +18,11 @@
 
 <p align="center">
   <img src="assets/hac-framework.png" alt="HAC architecture showing adaptive augmentation, Gramian geometry preservation, and structure–detail fusion">
+</p>
+
+<p>
+  <em>Figure 2. Overview of HAC. After warm-up, RDC uses training feedback to adjust the difficulty of strong augmentation for each window. At each iteration, G2PC preserves the target geometry of AIS (a), DPS (d), and the EMA teacher (t) by constraining volume and pairwise areas. At inference, the two students’ predictions are fused.</em>
+  <a href="https://arxiv.org/pdf/2610.18133v1#page=3">View in paper</a>
 </p>
 
 ## Method
